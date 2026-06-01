@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrow1" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="crow1" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto">
+      <line x1="2" y1="0" x2="2" y2="12" stroke="#555" stroke-width="1.5"/>
+      <line x1="2" y1="0" x2="12" y2="6" stroke="#555" stroke-width="1.5"/>
+      <line x1="2" y1="12" x2="12" y2="6" stroke="#555" stroke-width="1.5"/>
+    </marker>
+    <marker id="crow2" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto-start-reverse">
+      <line x1="10" y1="0" x2="10" y2="12" stroke="#555" stroke-width="1.5"/>
+      <line x1="10" y1="0" x2="0" y2="6" stroke="#555" stroke-width="1.5"/>
+      <line x1="10" y1="12" x2="0" y2="6" stroke="#555" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="600" fill="#f8f8f8" rx="8"/>
+
+  <text x="500" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">Entity Relationship Diagram – Stock Management System</text>
+
+  <!-- Product Entity -->
+  <rect x="60" y="65" width="250" height="210" rx="6" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+  <text x="185" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">PRODUCT</text>
+  <line x1="60" y1="100" x2="310" y2="100" stroke="#ca8a04" stroke-width="1"/>
+  <text x="75" y="118" font-size="11" fill="#000">PK  _id: ObjectId</text>
+  <text x="75" y="136" font-size="11" fill="#333">productCode: String (unique)</text>
+  <text x="75" y="154" font-size="11" fill="#333">productName: String</text>
+  <text x="75" y="172" font-size="11" fill="#333">category: String</text>
+  <text x="75" y="190" font-size="11" fill="#333">quantityInStock: Number</text>
+  <text x="75" y="208" font-size="11" fill="#333">unitPrice: Number</text>
+  <text x="75" y="226" font-size="11" fill="#333">supplierName: String</text>
+  <text x="75" y="244" font-size="11" fill="#333">dateReceived: Date</text>
+  <text x="75" y="262" font-size="11" fill="#333">timestamps: true</text>
+
+  <!-- Warehouse Entity -->
+  <rect x="680" y="65" width="250" height="135" rx="6" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+  <text x="805" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">WAREHOUSE</text>
+  <line x1="680" y1="100" x2="930" y2="100" stroke="#ca8a04" stroke-width="1"/>
+  <text x="695" y="118" font-size="11" fill="#000">PK  _id: ObjectId</text>
+  <text x="695" y="136" font-size="11" fill="#333">warehouseCode: String (unique)</text>
+  <text x="695" y="154" font-size="11" fill="#333">warehouseName: String</text>
+  <text x="695" y="172" font-size="11" fill="#333">warehouseLocation: String</text>
+  <text x="695" y="190" font-size="11" fill="#333">timestamps: true</text>
+
+  <!-- StockTransaction Entity -->
+  <rect x="330" y="350" width="320" height="190" rx="6" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+  <text x="490" y="375" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">STOCK TRANSACTION</text>
+  <line x1="330" y1="385" x2="650" y2="385" stroke="#ca8a04" stroke-width="1"/>
+  <text x="345" y="403" font-size="11" fill="#000">PK  _id: ObjectId</text>
+  <text x="345" y="421" font-size="11" fill="#333">transactionDate: Date</text>
+  <text x="345" y="439" font-size="11" fill="#333">quantityMoved: Number</text>
+  <text x="345" y="457" font-size="11" fill="#333">transactionType: enum ["IN","OUT"]</text>
+  <text x="345" y="475" font-size="11" fill="#333">FK  product: ObjectId (ref Product)</text>
+  <text x="345" y="493" font-size="11" fill="#333">FK  warehouse: ObjectId (ref Warehouse)</text>
+  <text x="345" y="511" font-size="11" fill="#333">timestamps: true</text>
+
+  <!-- Relationships -->
+  <!-- Product 1 ----< Transaction -->
+  <line x1="305" y1="165" x2="340" y2="370" stroke="#555" stroke-width="1.5"/>
+  <line x1="310" y1="170" x2="310" y2="340" stroke="#555" stroke-width="1.5"/>
+  <!-- crow's foot on transaction side -->
+  <line x1="310" y1="340" x2="325" y2="350" stroke="#555" stroke-width="1.5"/>
+  <line x1="310" y1="340" x2="310" y2="355" stroke="#555" stroke-width="1.5"/>
+  <line x1="310" y1="340" x2="295" y2="350" stroke="#555" stroke-width="1.5"/>
+
+  <text x="280" y="260" font-size="12" fill="#555" font-style="italic">1</text>
+  <text x="280" y="300" font-size="12" fill="#555" font-style="italic">many</text>
+
+  <!-- Warehouse 1 ----< Transaction -->
+  <line x1="685" y1="145" x2="650" y2="370" stroke="#555" stroke-width="1.5"/>
+  <line x1="680" y1="150" x2="680" y2="320" stroke="#555" stroke-width="1.5"/>
+  <!-- crow's foot on transaction side -->
+  <line x1="680" y1="320" x2="665" y2="330" stroke="#555" stroke-width="1.5"/>
+  <line x1="680" y1="320" x2="680" y2="335" stroke="#555" stroke-width="1.5"/>
+  <line x1="680" y1="320" x2="695" y2="330" stroke="#555" stroke-width="1.5"/>
+
+  <text x="700" y="260" font-size="12" fill="#555" font-style="italic">1</text>
+  <text x="700" y="300" font-size="12" fill="#555" font-style="italic">many</text>
+
+  <!-- Legend -->
+  <rect x="60" y="480" width="400" height="100" rx="4" fill="none" stroke="#ccc" stroke-width="1"/>
+  <text x="75" y="500" font-size="12" font-weight="bold" fill="#333">Legend</text>
+  <line x1="75" y1="520" x2="115" y2="520" stroke="#555" stroke-width="1.5"/>
+  <text x="120" y="524" font-size="11" fill="#555">One</text>
+  <line x1="75" y1="540" x2="115" y2="540" stroke="#555" stroke-width="1.5"/>
+  <text x="120" y="544" font-size="11" fill="#555">Many (crow's foot)</text>
+  <rect x="75" y="552" width="12" height="12" rx="2" fill="#eab308" stroke="#ca8a04" stroke-width="1"/>
+  <text x="93" y="563" font-size="11" fill="#555">Entity</text>
+</svg>
